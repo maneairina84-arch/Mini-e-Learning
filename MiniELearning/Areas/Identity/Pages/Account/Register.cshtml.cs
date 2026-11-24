@@ -75,8 +75,8 @@ namespace MiniELearning.Areas.Identity.Pages.Account
             ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
             ///     directly from your code. This API may change or be removed in future releases.
             /// </summary>
-            [Required]
-            [EmailAddress]
+            [Required(ErrorMessage = "Emailul este obligatoriu.")]
+            [EmailAddress(ErrorMessage = "Adresa de email nu este validă.")]
             [Display(Name = "Email")]
             public string Email { get; set; }
 
@@ -84,10 +84,10 @@ namespace MiniELearning.Areas.Identity.Pages.Account
             ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
             ///     directly from your code. This API may change or be removed in future releases.
             /// </summary>
-            [Required]
-            [StringLength(100, ErrorMessage = "The {0} must be at least {2} and at max {1} characters long.", MinimumLength = 6)]
+            [Required(ErrorMessage = "Parola este obligatorie.")]
+            [StringLength(100, ErrorMessage = "{0} trebuie să aibă între {2} și {1} de caractere.", MinimumLength = 8)]
             [DataType(DataType.Password)]
-            [Display(Name = "Password")]
+            [Display(Name = "Parola")]
             public string Password { get; set; }
 
             /// <summary>
@@ -95,8 +95,8 @@ namespace MiniELearning.Areas.Identity.Pages.Account
             ///     directly from your code. This API may change or be removed in future releases.
             /// </summary>
             [DataType(DataType.Password)]
-            [Display(Name = "Confirm password")]
-            [Compare("Password", ErrorMessage = "The password and confirmation password do not match.")]
+            [Display(Name = "Confirmarea parolei")]
+            [Compare("Password", ErrorMessage = "Parolele nu coincid.")]
             public string ConfirmPassword { get; set; }
         }
 
@@ -132,8 +132,8 @@ namespace MiniELearning.Areas.Identity.Pages.Account
                         values: new { area = "Identity", userId = userId, code = code, returnUrl = returnUrl },
                         protocol: Request.Scheme);
 
-                    await _emailSender.SendEmailAsync(Input.Email, "Confirm your email",
-                        $"Please confirm your account by <a href='{HtmlEncoder.Default.Encode(callbackUrl)}'>clicking here</a>.");
+                    await _emailSender.SendEmailAsync(Input.Email, "Confirmă adresa de email",
+                        $"Confirmă-ți contul <a href='{HtmlEncoder.Default.Encode(callbackUrl)}'>apăsând aici</a>.");
 
                     if (_userManager.Options.SignIn.RequireConfirmedAccount)
                     {
