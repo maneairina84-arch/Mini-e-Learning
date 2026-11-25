@@ -28,8 +28,8 @@ public static class SeedData
         UserManager<ApplicationUser> userManager, string email, string password, string role)
     {
         if (await userManager.FindByEmailAsync(email) != null)
-            return;                                    // există deja, ieșim
-
+            return;                                  
+        
         var applicationUser = new ApplicationUser
         {
             UserName = email,
