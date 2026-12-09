@@ -1,8 +1,25 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Acasă";
 }
 
 <div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+    @if (!User.Identity?.IsAuthenticated ?? true)
+    {
+        <h1>Bine ai venit pe platforma Mini e-Learning!</h1>
+        <p>Cursurile tale, la câteva click-uri distanță.</p>
+    }
+    else if (User.IsInRole("Admin"))
+    {
+        <h1>Panou de administrare</h1>
+        <p>Gestionează cursurile, categoriile și utilizatorii platformei.</p>
+    }
+    else if (User.IsInRole("Instructor"))
+    {
+        <h1>Bine ai revenit!</h1>
+        <p>Creează cursuri noi, adaugă lecții și urmărește progresul studenților tăi.</p>
+    }
+    else
+    {
+        <p>Cursurile tale</p>
+    }
 </div>
