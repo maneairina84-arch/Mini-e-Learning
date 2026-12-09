@@ -2,6 +2,7 @@
     ViewData["Title"] = "Acasă";
 }
 
+
 <div class="text-center">
     @if (!User.Identity?.IsAuthenticated ?? true)
     {
@@ -22,4 +23,31 @@
     {
         <p>Cursurile tale</p>
     }
+</div>
+
+<div class="row text-center mt-4 g-3">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Cursuri</h5>
+                <p class="card-text">Aici vor fi afișate cursurile disponibile</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Categorii</h5>
+                <p class="card-text">Aici vor fi afișate categoriile disponibile</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Progresul meu</h5>
+                <p class="card-text">Acesta este progresul meu</p>
+            </div>
+        </div>
+    </div>
 </div>

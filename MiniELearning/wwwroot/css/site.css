@@ -1,3 +1,11 @@
+:root {
+  --culoare-accent: #332b63;
+}
+
+.titlu-sectiune {
+  color: var(--culoare-accent);
+}
+
 html {
   font-size: 14px;
 }
