@@ -2,8 +2,17 @@
   --culoare-accent: #332b63;
 }
 
-.titlu-sectiune {
+.navbar {
+  background-color: var(--culoare-accent);
+}
+
+a {
   color: var(--culoare-accent);
+}
+
+.btn-primary {
+  background-color: var(--culoare-accent);
+  border-color: var(--culoare-accent);
 }
 
 html {
