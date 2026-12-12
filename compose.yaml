@@ -1,18 +1,21 @@
 services:
-  web:
-    build: ./MiniELearning
-    ports:
-      - "127.0.0.1:8080:8080"
+    web:
+      build: ./MiniELearning
+      ports:
+       - "127.0.0.1:8080:8080"
+      environment:
+        ConnectionStrings__DefaultConnection: "Server=db,1433;Database=MiniELearning;User Id=sa;Password=${MSSQL_SA_PASSWORD};Encrypt=True;TrustServerCertificate=True"
 
-  db:
-    image: mcr.microsoft.com/mssql/server:2022-latest
-    environment:
-      ACCEPT_EULA: "Y"
+    db:
+      image: mcr.microsoft.com/mssql/server:2022-latest
+      environment:
+        ACCEPT_EULA: "Y"
       MSSQL_SA_PASSWORD: "${MSSQL_SA_PASSWORD:?Seteaza parola in PowerShell}"
-    ports:
-      - "127.0.0.1:1433:1433"
-    volumes:
-      - sql_data:/var/opt/mssql
+      ports:
+        - "127.0.0.1:1433:1433"
+      volumes:
+        - sql_data:/var/opt/mssql
 
 volumes:
   sql_data:
+  
