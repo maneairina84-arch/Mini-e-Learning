@@ -61,4 +61,42 @@ public class InstructorRequestsController(ApplicationDbContext db, UserManager<A
         
         return View(requests);
     }
+    
+    [ValidateAntiForgeryToken]
+    [HttpPost]
+    [Authorize(Roles = "Admin")]
+    public async Task<IActionResult> Approve(int id)
+    {
+        var request = await db.InstructorRequests.FindAsync(id);
+        if (request == null || request.Status != ApprovalStatus.Pending)
+            return NotFound();                                      
+
+        request.Status = ApprovalStatus.Approved;
+        request.ReviewedById = users.GetUserId(User);               
+        request.ReviewedAt = DateTimeOffset.UtcNow;                
+
+        var applicant = await users.FindByIdAsync(request.ApplicantId);
+        if (applicant != null && !await users.IsInRoleAsync(applicant, "Instructor"))
+            await users.AddToRoleAsync(applicant, "Instructor");
+
+        await db.SaveChangesAsync();
+        return RedirectToAction(nameof(Pending));
+    }
+    
+    [ValidateAntiForgeryToken]
+    [HttpPost]
+    [Authorize(Roles = "Admin")]
+    public async Task<IActionResult> Reject(int id)
+    {
+        var request = await db.InstructorRequests.FindAsync(id);
+        if (request == null || request.Status != ApprovalStatus.Pending)
+            return NotFound();                                      
+
+        request.Status = ApprovalStatus.Rejected;
+        request.ReviewedById = users.GetUserId(User);               
+        request.ReviewedAt = DateTimeOffset.UtcNow;                
+
+        await db.SaveChangesAsync();
+        return RedirectToAction(nameof(Pending));
+    }
 }

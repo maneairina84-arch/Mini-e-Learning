@@ -19,7 +19,17 @@ else
             <tr>
                 <td>@r.ApplicantId</td>
                 <td>@r.RequestedAt</td>
-                <td></td>
+                <td>
+                    <div class="d-flex gap-2">
+                        <form method="post" asp-action="Approve" asp-route-id="@r.Id">
+                            <button class="btn btn-success btn-sm">Acceptă</button>
+                        </form>
+                        <form method="post" asp-action="Reject" asp-route-id="@r.Id">
+                            <button class="btn btn-sm btn-danger">Respinge</button>
+                        </form>
+                    </div>
+                   
+                </td>
             </tr>
         }
         </tbody>
