@@ -29,4 +29,29 @@ public class InstructorRequestsController(ApplicationDbContext db, UserManager<A
 
         return View(request);
     }
+    
+    [ValidateAntiForgeryToken]
+    [HttpPost]
+    [Authorize(Roles = "Student")]
+    public async Task<IActionResult> Create()
+    {
+        if (User.IsInRole("Instructor"))
+        {
+            return RedirectToAction("Index", "Home");
+        }
+        
+        var userId = users.GetUserId(User)!;
+
+        var exists = await db.InstructorRequests
+            .AnyAsync(r => r.ApplicantId == userId && r.Status == ApprovalStatus.Pending);
+        if (exists)
+            return RedirectToAction(nameof(Index));
+
+        var request = new InstructorRequest { ApplicantId = userId };
+
+        db.InstructorRequests.Add(request);
+        await db.SaveChangesAsync();
+        
+        return RedirectToAction(nameof(Index));
+    }
 }

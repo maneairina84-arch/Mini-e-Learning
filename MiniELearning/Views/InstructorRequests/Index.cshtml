@@ -12,3 +12,10 @@ else
     <p>Status: @Model.Status</p>
     <p>Trimisă la: @Model.RequestedAt</p>
 }
+
+@if (Model == null ||  Model.Status == ApprovalStatus.Rejected)
+{
+    <form method="post" asp-action="Create"> 
+        <button type="submit" class="btn btn-primary">Aplică</button>
+    </form>
+}
