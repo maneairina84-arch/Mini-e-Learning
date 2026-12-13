@@ -1,4 +1,14 @@
+@model MiniELearning.Models.InstructorRequest? 
 @{
     ViewData["Title"] = "Devino instructor!";
 }
 <h1>@ViewData["Title"]</h1>
+@if (Model == null)
+{
+    <p>Nu ai trimis nicio cerere de a fi instructor.</p>
+}
+else
+{
+    <p>Status: @Model.Status</p>
+    <p>Trimisă la: @Model.RequestedAt</p>
+}
