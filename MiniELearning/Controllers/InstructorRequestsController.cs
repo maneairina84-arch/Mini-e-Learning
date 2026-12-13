@@ -35,11 +35,6 @@ public class InstructorRequestsController(ApplicationDbContext db, UserManager<A
     [Authorize(Roles = "Student")]
     public async Task<IActionResult> Create()
     {
-        if (User.IsInRole("Instructor"))
-        {
-            return RedirectToAction("Index", "Home");
-        }
-        
         var userId = users.GetUserId(User)!;
 
         var exists = await db.InstructorRequests
@@ -53,5 +48,17 @@ public class InstructorRequestsController(ApplicationDbContext db, UserManager<A
         await db.SaveChangesAsync();
         
         return RedirectToAction(nameof(Index));
+    }
+
+    [Authorize(Roles = "Admin")]
+    public async Task<IActionResult> Pending()
+
+    {
+        var requests = await db.InstructorRequests
+            .Where(r => r.Status == ApprovalStatus.Pending)
+            .OrderBy(r => r.RequestedAt)
+            .ToListAsync();
+        
+        return View(requests);
     }
 }
