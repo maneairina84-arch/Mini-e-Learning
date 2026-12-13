@@ -1,5 +1,11 @@
-@{
-    ViewData["Title"] = "Cursuri";
+@model IEnumerable<Course>
+@{ ViewData["Title"] = "Cursurile predate"; }
+<h1>Cursurile predate</h1>
+<a class="btn btn-primary mb-3" asp-action="Edit">Creează un curs</a>
+@if (!Model.Any()) { <p>Încă nu ai creat cursuri.</p> }
+<ul class="list-group">
+@foreach (var course in Model)
+{
+    <li class="list-group-item"><a asp-action="Details" asp-route-id="@course.Id">@course.Title</a> · @course.Status</li>
 }
-<h1>@ViewData["Title"]</h1>
-<p>Aici va fi afișat catalogul de cursuri.</p>
+</ul>
