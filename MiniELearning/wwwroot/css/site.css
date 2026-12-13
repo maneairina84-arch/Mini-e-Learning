@@ -1,3 +1,20 @@
+:root {
+  --culoare-accent: #332b63;
+}
+
+.navbar {
+  background-color: var(--culoare-accent);
+}
+
+a {
+  color: var(--culoare-accent);
+}
+
+.btn-primary {
+  background-color: var(--culoare-accent);
+  border-color: var(--culoare-accent);
+}
+
 html {
   font-size: 14px;
 }
