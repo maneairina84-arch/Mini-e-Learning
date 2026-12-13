@@ -20,30 +20,37 @@ public static class SeedData
         }
         var userManager = services.GetRequiredService<UserManager<ApplicationUser>>();
         await CreateUserAsync(userManager, "admin@minielearning.ro", "Admin123!", "Admin");
-        await CreateUserAsync(userManager, "instructor@minielearning.ro", "Instructor123!", "Instructor");
+        await CreateUserAsync(userManager, "instructor@minielearning.ro", "Instructor123!", "Instructor", "Student");
         await CreateUserAsync(userManager, "student@minielearning.ro", "Student123!", "Student");
     }
     
     private static async Task CreateUserAsync(
-        UserManager<ApplicationUser> userManager, string email, string password, string role)
+        UserManager<ApplicationUser> userManager, string email, string password, params string[] roles)
     {
-        if (await userManager.FindByEmailAsync(email) != null)
-            return;                                  
-        
-        var applicationUser = new ApplicationUser
+        var user = await  userManager.FindByEmailAsync(email);
+
+        if (user == null)
         {
-            UserName = email,
-            Email = email,
-            EmailConfirmed = true
-        };
+            user = new ApplicationUser
+            {
+                UserName = email,
+                Email = email,
+                EmailConfirmed = true
+            };
+    
+            var result = await userManager.CreateAsync(user, password);
+    
+            if (!result.Succeeded)
+                throw new InvalidOperationException(
+                    string.Join("; ", result.Errors.Select(e => e.Description)));
+        }
 
-        var result = await userManager.CreateAsync(applicationUser, password);
-
-        if (!result.Succeeded)
-            throw new InvalidOperationException(
-                string.Join("; ", result.Errors.Select(e => e.Description)));
-
-        await userManager.AddToRoleAsync(applicationUser, role);
+        foreach (var role in roles)
+        {
+             if (!await userManager.IsInRoleAsync(user, role))
+                 await userManager.AddToRoleAsync(user, role);
+        }
+       
     }
 }
 
