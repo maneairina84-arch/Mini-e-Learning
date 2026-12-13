@@ -1,0 +1,18 @@
+@model Course
+@{ ViewData["Title"] = Model.Title; }
+<h1>@Model.Title</h1>
+<p>@Model.Description</p>
+<dl>
+    <dt>Categorie</dt><dd>@ViewBag.CategoryName</dd>
+    <dt>Nivel</dt><dd>@Model.Level</dd>
+    <dt>Capacitate</dt><dd>@Model.Capacity</dd>
+    <dt>Status</dt><dd>@Model.Status</dd>
+</dl>
+<img src="@Model.ImageUrl" alt="@Model.Title" class="img-fluid mb-3" style="max-height: 16rem" />
+<div class="d-flex align-items-center gap-3">
+    <a asp-action="Index">Înapoi la cursuri</a>
+    <a asp-action="Edit" asp-route-id="@Model.Id">Editează</a>
+    <form method="post" asp-action="Delete" asp-route-id="@Model.Id" onsubmit="return confirm('Ștergi cursul și datele asociate?')">
+        <button class="btn btn-outline-danger">Șterge</button>
+    </form>
+</div>
