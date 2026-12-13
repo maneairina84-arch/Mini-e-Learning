@@ -1,4 +1,4 @@
-@model List<MiniELearning.Models.InstructorRequest>
+@model List<MiniELearning.ViewModels.InstructorRequestRow>
 @{
     ViewData["Title"] = "Cereri instructori";
 }
@@ -17,7 +17,7 @@ else
         @foreach (var r in Model)
         {
             <tr>
-                <td>@r.ApplicantId</td>
+                <td>@r.Email</td>
                 <td>@r.RequestedAt</td>
                 <td>
                     <div class="d-flex gap-2">

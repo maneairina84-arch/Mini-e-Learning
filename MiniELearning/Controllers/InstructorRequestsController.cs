@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using MiniELearning.Data;
 using MiniELearning.Models;
+using MiniELearning.ViewModels;
 
 namespace MiniELearning.Controllers;
 
@@ -57,6 +58,12 @@ public class InstructorRequestsController(ApplicationDbContext db, UserManager<A
         var requests = await db.InstructorRequests
             .Where(r => r.Status == ApprovalStatus.Pending)
             .OrderBy(r => r.RequestedAt)
+            .Select(r => new InstructorRequestRow
+            {
+                Id = r.Id,
+                Email = db.Users.First(u => u.Id == r.ApplicantId).Email,
+                RequestedAt = r.RequestedAt
+            })
             .ToListAsync();
         
         return View(requests);
