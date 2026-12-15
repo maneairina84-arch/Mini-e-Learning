@@ -1,0 +1,23 @@
+@model MiniELearning.ViewModels.CourseDetails
+
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<h1>@Model.Title</h1>
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        <div class="col">
+            <div class="card h-100">
+                <img src="@Model.ImageUrl" class="img-fluid rounded mb-3" alt="@Model.Title">
+                <div class="card-body">
+                    <h5 class="card-title">@Model.Title</h5>
+                    <p class="card-text">Categorie: @Model.CategoryName</p>
+                    <p class="card-text">Nivel: @Model.Level</p>
+                    <p class="card-text">Instructor: @Model.InstructorEmail</p>
+                    <p class="card-text">Locuri: @Model.Capacity</p>
+                    <p class="card-text">@Model.Description</p>
+                    <a asp-action="Index" class="btn btn-secondary">Înapoi la cursuri</a>
+                </div>
+            </div>
+        </div>
+    </div>
