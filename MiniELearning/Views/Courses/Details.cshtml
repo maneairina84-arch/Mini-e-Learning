@@ -4,10 +4,14 @@
 <p>@Model.Description</p>
 <dl>
     <dt>Categorie</dt><dd>@ViewBag.CategoryName</dd>
-    <dt>Nivel</dt><dd>@Model.Level</dd>
+    <dt>Nivel</dt><dd>@Model.Level.DisplayName()</dd>
     <dt>Capacitate</dt><dd>@Model.Capacity</dd>
-    <dt>Status</dt><dd>@Model.Status</dd>
+    <dt>Status</dt><dd>@Model.Status.DisplayName()</dd>
 </dl>
+@if (!string.IsNullOrWhiteSpace(Model.AdminFeedback))
+{
+    <div class="alert alert-info"><strong>Feedback de la administrator:</strong> @Model.AdminFeedback</div>
+}
 <img src="@Model.ImageUrl" alt="@Model.Title" class="img-fluid mb-3" style="max-height: 16rem" />
 <div class="d-flex align-items-center gap-3">
     <a asp-action="Index">Înapoi la cursuri</a>

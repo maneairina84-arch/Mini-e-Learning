@@ -66,6 +66,9 @@ public class CoursesController(ApplicationDbContext db, UserManager<ApplicationU
             course.Description = input.Description.Trim();
             course.ImageUrl = input.ImageUrl.Trim();
             course.Level = input.Level!.Value;
+            
+            course.Status = ApprovalStatus.Pending;
+            course.AdminFeedback = null;
         }
         course.CategoryId = input.CategoryId;
         course.Capacity = input.Capacity;

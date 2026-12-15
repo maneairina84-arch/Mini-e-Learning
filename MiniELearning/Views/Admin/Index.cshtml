@@ -2,4 +2,8 @@
     ViewData["Title"] = "Administrare";
 }
 <h1>@ViewData["Title"]</h1>
-<p>Adminii gestionează cursurile, categoriile, review-urile, dar și drepturile utilizatorilor. </p>
+<p>Adminii gestionează cursurile, categoriile, review-urile, dar și drepturile utilizatorilor.</p>
+<div class="d-flex flex-wrap gap-2">
+    <a class="btn btn-primary" asp-action="PendingCourses">Cursuri propuse</a>
+    <a class="btn btn-outline-primary" asp-controller="Categories" asp-action="Index">Gestionare categorii</a>
+</div>

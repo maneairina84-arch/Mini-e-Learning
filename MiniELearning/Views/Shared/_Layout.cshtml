@@ -49,6 +49,7 @@
                         @if (User.IsInRole("Admin"))
                         {
                             <li class="nav-item"><a class="nav-link text-white" asp-area="" asp-controller="Categories" asp-action="Index">Gestionare categorii</a></li>
+                            <li class="nav-item"><a class="nav-link text-white" asp-area="" asp-controller="Admin" asp-action="PendingCourses">Cursuri propuse</a></li>
                             <li class="nav-item">
                                 <a class="nav-link text-white" asp-area="" asp-controller="Admin" asp-action="Index">Administrare</a>
                             </li>
