@@ -1,11 +1,48 @@
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using MiniELearning.Data;
+using MiniELearning.Models;
+using MiniELearning.ViewModels;
 
 namespace MiniELearning.Controllers;
 
-public class CatalogController : Controller
+public class CatalogController(ApplicationDbContext db, UserManager<ApplicationUser> users) : Controller
 {
-    public IActionResult Index()
+    public async Task<IActionResult> Index() =>
+        View(await db.Courses.Where(c => c.Status == ApprovalStatus.Approved)
+            .OrderBy(c => c.Title).ToListAsync());
+
+    public async Task<IActionResult> Details(int id)
     {
-        return View();
+        var course = await db.Courses.FindAsync(id);
+        if (course is null) return NotFound();
+
+        var userId = users.GetUserId(User);
+        var isOwner = userId != null && course.InstructorId == userId;
+        var isAdmin = User.IsInRole("Admin");
+
+        // Cursurile neaprobate sunt vizibile doar proprietarului și adminului.
+        if (course.Status != ApprovalStatus.Approved && !isOwner && !isAdmin) return NotFound();
+
+        var enrolled = userId != null &&
+                       await db.Enrollments.AnyAsync(e => e.StudentId == userId && e.CourseId == id);
+        var canSeeContent = isAdmin || isOwner || enrolled;
+
+        var lessons = await db.Lessons.Where(l => l.CourseId == id).OrderBy(l => l.OrderNumber).ToListAsync();
+        var lessonIds = lessons.Select(l => l.Id).ToList();
+        var contents = canSeeContent
+            ? await db.LessonContents.Where(c => lessonIds.Contains(c.LessonId)).OrderBy(c => c.Position).ToListAsync()
+            : [];
+
+        return View(new CourseDetails
+        {
+            Course = course,
+            CategoryName = await db.Categories.Where(c => c.Id == course.CategoryId).Select(c => c.Name).SingleAsync(),
+            Lessons = lessons,
+            Contents = contents,
+            CanSeeContent = canSeeContent,
+            IsOwner = isOwner
+        });
     }
 }

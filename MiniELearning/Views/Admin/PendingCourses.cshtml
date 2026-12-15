@@ -1,0 +1,21 @@
+@model IEnumerable<Course>
+@{ ViewData["Title"] = "Cursuri propuse"; }
+<h1>Cursuri în așteptare</h1>
+@if (TempData["Message"] is string message) { <div class="alert alert-success">@message</div> }
+@if (TempData["Error"] is string error) { <div class="alert alert-warning">@error</div> }
+@if (!Model.Any()) { <p>Nu există cursuri în așteptare.</p> }
+@foreach (var course in Model)
+{
+    <div class="card mb-3">
+        <div class="card-body">
+            <h5 class="card-title">@course.Title <small class="text-muted">· @course.Level.DisplayName()</small></h5>
+            <p class="card-text">@course.Description</p>
+            <a asp-controller="Catalog" asp-action="Details" asp-route-id="@course.Id">Vezi cursul și lecțiile</a>
+            <form method="post" class="mt-3">
+                <textarea name="feedback" class="form-control mb-2" rows="2" placeholder="Feedback pentru instructor (obligatoriu la respingere)"></textarea>
+                <button asp-action="Approve" asp-route-id="@course.Id" class="btn btn-success">Aprobă</button>
+                <button asp-action="Reject" asp-route-id="@course.Id" class="btn btn-outline-danger">Respinge</button>
+            </form>
+        </div>
+    </div>
+}

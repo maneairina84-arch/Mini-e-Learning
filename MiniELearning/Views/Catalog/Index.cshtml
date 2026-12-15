@@ -1,5 +1,19 @@
-@{
-    ViewData["Title"] = "Cursuri";
-}
-<h1>@ViewData["Title"]</h1>
-<p>Aici va fi afișat catalogul de cursuri</p>
+@model IEnumerable<Course>
+@{ ViewData["Title"] = "Cursuri"; }
+<h1>Cursuri</h1>
+@if (!Model.Any()) { <p>Nu există cursuri publicate.</p> }
+<div class="row row-cols-1 row-cols-md-3 g-3">
+    @foreach (var c in Model)
+    {
+        <div class="col">
+            <div class="card h-100">
+                <img src="@c.ImageUrl" class="card-img-top" alt="@c.Title" style="height:180px;object-fit:cover" />
+                <div class="card-body">
+                    <h5 class="card-title">@c.Title</h5>
+                    <p class="card-text text-muted">@c.Level.DisplayName() · @c.Capacity locuri</p>
+                    <a asp-action="Details" asp-route-id="@c.Id" class="stretched-link">Vezi cursul</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>

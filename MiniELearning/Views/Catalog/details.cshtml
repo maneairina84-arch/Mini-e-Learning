@@ -1,0 +1,40 @@
+@model MiniELearning.ViewModels.CourseDetails
+@{ ViewData["Title"] = Model.Course.Title; }
+<h1>@Model.Course.Title</h1>
+@if (Model.IsOwner || User.IsInRole("Admin"))
+{
+    <div class="alert alert-secondary">Status: <strong>@Model.Course.Status.DisplayName()</strong></div>
+    @if (!string.IsNullOrWhiteSpace(Model.Course.AdminFeedback))
+    {
+        <div class="alert alert-info"><strong>Feedback:</strong> @Model.Course.AdminFeedback</div>
+    }
+}
+<div class="row">
+    <div class="col-md-4"><img src="@Model.Course.ImageUrl" class="img-fluid mb-3" alt="@Model.Course.Title" /></div>
+    <div class="col-md-8">
+        <p>@Model.Course.Description</p>
+        <p class="text-muted">@Model.CategoryName · @Model.Course.Level.DisplayName() · @Model.Course.Capacity locuri</p>
+    </div>
+</div>
+
+<h2>Lecții</h2>
+@if (!Model.Lessons.Any()) { <p>Acest curs nu are încă lecții.</p> }
+@if (!Model.CanSeeContent && Model.Lessons.Any())
+{
+    <p class="text-muted">Conținutul lecțiilor este vizibil doar după înscriere.</p>
+}
+@foreach (var lesson in Model.Lessons)
+{
+    <div class="card mb-3">
+        <div class="card-header"><strong>@lesson.OrderNumber. @lesson.Title</strong></div>
+        @if (Model.CanSeeContent)
+        {
+            <div class="card-body">
+                @foreach (var content in Model.Contents.Where(c => c.LessonId == lesson.Id))
+                {
+                    <partial name="_LessonContent" model="content" />
+                }
+            </div>
+        }
+    </div>
+}

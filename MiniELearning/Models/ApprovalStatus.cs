@@ -1,8 +1,10 @@
+using System.ComponentModel.DataAnnotations;
+
 namespace MiniELearning.Models;
 
 public enum ApprovalStatus
 {
-    Pending,
-    Approved,
-    Rejected
+    [Display(Name = "În așteptare")] Pending,
+    [Display(Name = "Aprobat")] Approved,
+    [Display(Name = "Respins")] Rejected
 }
