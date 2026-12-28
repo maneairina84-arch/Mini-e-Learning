@@ -1,6 +1,10 @@
 @model IEnumerable<MiniELearning.ViewModels.CourseCard>
 @{ ViewData["Title"] = "Cursuri"; }
 <h1>Cursuri</h1>
+<form method="get" class="d-flex gap-2 mb-3">
+    <input name="search" value="@ViewData["Search"]" class="form-control" placeholder="Caută după titlu"/>
+    <button type="submit" class="btn btn-primary">Caută</button>
+</form>
 @if (!Model.Any()) { <p>Nu există cursuri publicate.</p> }
 <div class="row row-cols-1 row-cols-md-3 g-3">
     @foreach (var c in Model)
