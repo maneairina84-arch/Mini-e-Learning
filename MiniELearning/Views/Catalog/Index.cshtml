@@ -17,6 +17,12 @@
             <option value="@l" selected="@(l == (CourseLevel?)ViewData["Level"])">@l.DisplayName()</option>
         }
     </select>
+    <select name="sort" class="form-select">
+        <option value="">Titlu A–Z</option>
+        <option value="title_desc" selected="@("title_desc" == (string?)ViewData["Sort"])">Titlu Z–A</option>
+        <option value="newest" selected="@("newest" == (string?)ViewData["Sort"])">Cele mai noi</option>
+        <option value="capacity" selected="@("capacity" == (string?)ViewData["Sort"])">Cele mai multe locuri</option>
+    </select>
     <button type="submit" class="btn btn-primary">Caută</button>
 </form>
 @if (!Model.Any()) { <p>Nu există cursuri publicate.</p> }

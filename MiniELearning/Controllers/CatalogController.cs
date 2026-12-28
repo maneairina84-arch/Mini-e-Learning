@@ -9,21 +9,27 @@ namespace MiniELearning.Controllers;
 
 public class CatalogController(ApplicationDbContext db, UserManager<ApplicationUser> users) : Controller
 {
-    public async Task<IActionResult> Index(string? search, int? categoryId, CourseLevel? level) {
+    public async Task<IActionResult> Index(string? search, int? categoryId, CourseLevel? level, string? sort) {
         var query =  db.Courses.Where(c => c.Status == ApprovalStatus.Approved);
         if (!string.IsNullOrWhiteSpace(search))
             query = query.Where(c => c.Title.Contains(search));
         if (categoryId != null)
-            query = query.Where(b => b.CategoryId == categoryId);
+            query = query.Where(c => c.CategoryId == categoryId);
         if (level != null)
-            query = query.Where(b => b.Level == level);
-
+            query = query.Where(c => c.Level == level);
+        query = sort switch
+        {
+            "title_desc" => query.OrderByDescending(c => c.Title),
+            "newest" => query.OrderByDescending(c => c.Id),
+            "capacity" => query.OrderByDescending(c => c.Capacity),
+            _ => query.OrderBy(c => c.Title)
+        };
+        ViewData["Sort"] = sort;
         ViewData["Level"] = level;
         ViewData["Search"] = search;
         ViewData["CategoryId"] = categoryId;
         ViewBag.Categories = await db.Categories.OrderBy(c => c.Name).ToListAsync();
         var courses = await query 
-            .OrderBy(c => c.Title)
             .Select(r => new CourseCard()
             {
                 Id = r.Id,
