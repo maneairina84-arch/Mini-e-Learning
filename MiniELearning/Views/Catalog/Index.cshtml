@@ -1,4 +1,4 @@
-@model IEnumerable<Course>
+@model IEnumerable<MiniELearning.ViewModels.CourseCard>
 @{ ViewData["Title"] = "Cursuri"; }
 <h1>Cursuri</h1>
 @if (!Model.Any()) { <p>Nu există cursuri publicate.</p> }
@@ -11,6 +11,7 @@
                 <div class="card-body">
                     <h5 class="card-title">@c.Title</h5>
                     <p class="card-text text-muted">@c.Level.DisplayName() · @c.Capacity locuri</p>
+                    <p class="card-text text-muted">Categorie : @c.CategoryName</p>
                     <a asp-action="Details" asp-route-id="@c.Id" class="stretched-link">Vezi cursul</a>
                 </div>
             </div>

@@ -11,7 +11,17 @@ public class CatalogController(ApplicationDbContext db, UserManager<ApplicationU
 {
     public async Task<IActionResult> Index() =>
         View(await db.Courses.Where(c => c.Status == ApprovalStatus.Approved)
-            .OrderBy(c => c.Title).ToListAsync());
+            .OrderBy(c => c.Title)
+            .Select(r => new CourseCard()
+            {
+                Id = r.Id,
+                Title = r.Title,
+                ImageUrl = r.ImageUrl,
+                Level = r.Level,
+                CategoryName = db.Categories.First(c => c.Id == r.CategoryId).Name,
+                Capacity = r.Capacity
+            })
+            .ToListAsync());
 
     public async Task<IActionResult> Details(int id)
     {
