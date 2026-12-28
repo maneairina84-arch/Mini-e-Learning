@@ -3,6 +3,13 @@
 <h1>Cursuri</h1>
 <form method="get" class="d-flex gap-2 mb-3">
     <input name="search" value="@ViewData["Search"]" class="form-control" placeholder="Caută după titlu"/>
+    <select name="categoryId" class="form-select">
+        <option value="">Toate categoriile</option>
+        @foreach (var c in ViewBag.Categories)
+        {
+            <option value="@c.Id" selected="@(c.Id == (int?)ViewData["CategoryId"])">@c.Name</option>
+        }
+    </select>
     <button type="submit" class="btn btn-primary">Caută</button>
 </form>
 @if (!Model.Any()) { <p>Nu există cursuri publicate.</p> }
