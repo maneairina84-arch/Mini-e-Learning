@@ -10,6 +10,13 @@
             <option value="@c.Id" selected="@(c.Id == (int?)ViewData["CategoryId"])">@c.Name</option>
         }
     </select>
+    <select name="level" class="form-select">
+        <option value="">Toate nivelurile</option>
+        @foreach (var l in Enum.GetValues<CourseLevel>())
+        {
+            <option value="@l" selected="@(l == (CourseLevel?)ViewData["Level"])">@l.DisplayName()</option>
+        }
+    </select>
     <button type="submit" class="btn btn-primary">Caută</button>
 </form>
 @if (!Model.Any()) { <p>Nu există cursuri publicate.</p> }

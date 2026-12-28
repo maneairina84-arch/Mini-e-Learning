@@ -9,12 +9,16 @@ namespace MiniELearning.Controllers;
 
 public class CatalogController(ApplicationDbContext db, UserManager<ApplicationUser> users) : Controller
 {
-    public async Task<IActionResult> Index(string? search, int? categoryId) {
+    public async Task<IActionResult> Index(string? search, int? categoryId, CourseLevel? level) {
         var query =  db.Courses.Where(c => c.Status == ApprovalStatus.Approved);
         if (!string.IsNullOrWhiteSpace(search))
             query = query.Where(c => c.Title.Contains(search));
         if (categoryId != null)
             query = query.Where(b => b.CategoryId == categoryId);
+        if (level != null)
+            query = query.Where(b => b.Level == level);
+
+        ViewData["Level"] = level;
         ViewData["Search"] = search;
         ViewData["CategoryId"] = categoryId;
         ViewBag.Categories = await db.Categories.OrderBy(c => c.Name).ToListAsync();
