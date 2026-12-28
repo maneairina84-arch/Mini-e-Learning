@@ -1,4 +1,7 @@
-﻿<!DOCTYPE html>
+﻿@using MiniELearning.Data
+@inject ApplicationDbContext Db
+
+<!DOCTYPE html>
 <html lang="ro">
 <head>
     <meta charset="utf-8" />
@@ -47,9 +50,10 @@
                                 Categorii
                             </a>
                             <ul class="dropdown-menu">
-                                <li><a class="dropdown-item" href="#">Programare</a></li>
-                                <li><a class="dropdown-item" href="#">Limbi străine</a></li>
-                                <li><a class="dropdown-item" href="#">Design</a></li>
+                                @foreach (var c in Db.Categories.OrderBy(c => c.Name).ToList())
+                                {
+                                    <li><a class="dropdown-item" asp-area="" asp-controller="Catalog" asp-action="Index" asp-route-categoryId="@c.Id">@c.Name</a></li>
+                                }
                             </ul>
                         </li>
                         @if (User.IsInRole("Admin"))
