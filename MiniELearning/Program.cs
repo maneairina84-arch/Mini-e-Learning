@@ -34,6 +34,8 @@ var app = builder.Build();
 
 using (var scope = app.Services.CreateScope())
 {
+    var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+    await db.Database.MigrateAsync();
     await SeedData.InitializeAsync(scope.ServiceProvider);
 }
 
@@ -50,6 +52,7 @@ else
 }
 
 app.UseHttpsRedirection();
+app.UseStaticFiles();   // necesar pentru imaginile/videoclipurile încărcate la runtime
 app.UseRouting();
 
 app.UseAuthorization();

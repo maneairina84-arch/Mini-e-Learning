@@ -6,6 +6,6 @@
 <ul class="list-group">
 @foreach (var course in Model)
 {
-    <li class="list-group-item"><a asp-action="Details" asp-route-id="@course.Id">@course.Title</a> · @course.Status</li>
+    <li class="list-group-item"><a asp-action="Details" asp-route-id="@course.Id">@course.Title</a> · @course.Status.DisplayName()</li>
 }
 </ul>
