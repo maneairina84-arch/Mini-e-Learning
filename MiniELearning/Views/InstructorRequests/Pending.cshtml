@@ -1,0 +1,37 @@
+@model List<MiniELearning.ViewModels.InstructorRequestRow>
+@{
+    ViewData["Title"] = "Cereri instructori";
+}
+<h1>@ViewData["Title"]</h1>
+@if (Model.Count == 0)
+{
+    <p>Nu există cereri în așteptare.</p>
+}
+else
+{ 
+    <table class="table">
+        <thead>
+        <tr><th>Solicitant</th><th>Trimisă la</th><th></th></tr>
+        </thead>
+        <tbody>
+        @foreach (var r in Model)
+        {
+            <tr>
+                <td>@r.Email</td>
+                <td>@r.RequestedAt</td>
+                <td>
+                    <div class="d-flex gap-2">
+                        <form method="post" asp-action="Approve" asp-route-id="@r.Id">
+                            <button class="btn btn-success btn-sm">Acceptă</button>
+                        </form>
+                        <form method="post" asp-action="Reject" asp-route-id="@r.Id">
+                            <button class="btn btn-sm btn-danger">Respinge</button>
+                        </form>
+                    </div>
+                   
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
