@@ -1,6 +1,8 @@
 @model MiniELearning.ViewModels.CourseDetails
 @{ ViewData["Title"] = Model.Course.Title; }
 <h1>@Model.Course.Title</h1>
+@if (TempData["Message"] is string message) { <div class="alert alert-success">@message</div> }
+@if (TempData["Error"] is string error) { <div class="alert alert-warning">@error</div> }
 @if (Model.IsOwner || User.IsInRole("Admin"))
 {
     <div class="alert alert-secondary">Status: <strong>@Model.Course.Status.DisplayName()</strong></div>
@@ -14,6 +16,17 @@
     <div class="col-md-8">
         <p>@Model.Course.Description</p>
         <p class="text-muted">@Model.CategoryName · @Model.Course.Level.DisplayName() · @Model.Course.Capacity locuri</p>
+        @if (User.Identity?.IsAuthenticated != true)
+        {
+            <a asp-area="Identity" asp-page="/Account/Login" class="btn btn-primary">Loghează-te ca să te înscrii.</a>
+        }
+        else if (!Model.CanSeeContent)
+        {
+            <form asp-controller="Enrollments" asp-action="Create" method="post">
+                <input type="hidden" name="courseId" value="@Model.Course.Id" />
+                <button type="submit" class="btn btn-primary">Înscrie-te</button>
+            </form>
+        }
     </div>
 </div>
 
