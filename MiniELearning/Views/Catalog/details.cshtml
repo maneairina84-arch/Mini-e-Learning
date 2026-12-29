@@ -20,6 +20,10 @@
         {
             <a asp-area="Identity" asp-page="/Account/Login" class="btn btn-primary">Loghează-te ca să te înscrii.</a>
         }
+        else if (!Model.CanSeeContent && Model.EnrolledCount >= Model.Course.Capacity)
+        {
+            <p class="text-danger">Nu mai sunt locuri.</p>
+        }
         else if (!Model.CanSeeContent)
         {
             <form asp-controller="Enrollments" asp-action="Create" method="post">
