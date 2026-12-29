@@ -15,14 +15,14 @@
     <div class="col-md-4"><img src="@Model.Course.ImageUrl" class="img-fluid mb-3" alt="@Model.Course.Title" /></div>
     <div class="col-md-8">
         <p>@Model.Course.Description</p>
-        <p class="text-muted">@Model.CategoryName · @Model.Course.Level.DisplayName() · @Model.EnrolledCount din @Model.Course.Capacity locuri ocupate</p>
+        <p class="text-muted">@Model.CategoryName · @Model.Course.Level.DisplayName() · @(Model.Course.Capacity - Model.EnrolledCount) din @Model.Course.Capacity locuri disponibile</p>
         @if (User.Identity?.IsAuthenticated != true)
         {
             <a asp-area="Identity" asp-page="/Account/Login" class="btn btn-primary">Loghează-te ca să te înscrii.</a>
         }
         else if (!Model.CanSeeContent && Model.EnrolledCount >= Model.Course.Capacity)
         {
-            <p class="text-danger">Nu mai sunt locuri.</p>
+            <p class="text-danger">Nu mai sunt locuri disponibile la acest curs.</p>
         }
         else if (!Model.CanSeeContent)
         {
