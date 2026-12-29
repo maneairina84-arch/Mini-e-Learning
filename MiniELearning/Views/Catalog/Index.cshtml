@@ -1,6 +1,30 @@
-@model IEnumerable<Course>
+@model IEnumerable<MiniELearning.ViewModels.CourseCard>
 @{ ViewData["Title"] = "Cursuri"; }
 <h1>Cursuri</h1>
+<form method="get" class="d-flex gap-2 mb-3">
+    <input name="search" value="@ViewData["Search"]" class="form-control" placeholder="Caută după titlu"/>
+    <select name="categoryId" class="form-select">
+        <option value="">Toate categoriile</option>
+        @foreach (var c in ViewBag.Categories)
+        {
+            <option value="@c.Id" selected="@(c.Id == (int?)ViewData["CategoryId"])">@c.Name</option>
+        }
+    </select>
+    <select name="level" class="form-select">
+        <option value="">Toate nivelurile</option>
+        @foreach (var l in Enum.GetValues<CourseLevel>())
+        {
+            <option value="@l" selected="@(l == (CourseLevel?)ViewData["Level"])">@l.DisplayName()</option>
+        }
+    </select>
+    <select name="sort" class="form-select">
+        <option value="">Titlu A–Z</option>
+        <option value="title_desc" selected="@("title_desc" == (string?)ViewData["Sort"])">Titlu Z–A</option>
+        <option value="newest" selected="@("newest" == (string?)ViewData["Sort"])">Cele mai noi</option>
+        <option value="capacity" selected="@("capacity" == (string?)ViewData["Sort"])">Cele mai multe locuri</option>
+    </select>
+    <button type="submit" class="btn btn-primary">Caută</button>
+</form>
 @if (!Model.Any()) { <p>Nu există cursuri publicate.</p> }
 <div class="row row-cols-1 row-cols-md-3 g-3">
     @foreach (var c in Model)
@@ -11,6 +35,7 @@
                 <div class="card-body">
                     <h5 class="card-title">@c.Title</h5>
                     <p class="card-text text-muted">@c.Level.DisplayName() · @c.Capacity locuri</p>
+                    <p class="card-text text-muted">Categorie : @c.CategoryName</p>
                     <a asp-action="Details" asp-route-id="@c.Id" class="stretched-link">Vezi cursul</a>
                 </div>
             </div>
