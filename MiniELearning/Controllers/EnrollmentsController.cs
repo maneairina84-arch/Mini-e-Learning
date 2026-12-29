@@ -30,6 +30,13 @@ public class EnrollmentsController(ApplicationDbContext db, UserManager<Applicat
             TempData["Error"] = "Te-ai înscris deja la acest curs.";
             return RedirectToAction("Details", "Catalog", new { id = courseId });
         }
+        
+        var loanCount = await db.Enrollments.CountAsync(l => l.CourseId == courseId);
+        if (loanCount >= course.Capacity)
+        {
+            TempData["Error"] = "Nu mai sunt locuri disponibile.";
+            return RedirectToAction("Details", "Catalog", new { id = courseId });
+        }
 
         db.Enrollments.Add(new Enrollment { StudentId = userId, CourseId = courseId });
         await db.SaveChangesAsync();
