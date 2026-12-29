@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using MiniELearning.Data;
 using MiniELearning.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace MiniELearning.Controllers;
 
@@ -17,6 +18,18 @@ public class EnrollmentsController(ApplicationDbContext db, UserManager<Applicat
 
         var course = await db.Courses.FindAsync(courseId);
         if (course is null || course.Status != ApprovalStatus.Approved) return NotFound();
+        
+        if (course.InstructorId == userId)
+        {
+            TempData["Error"] = "Nu te poți înscrie la propriul curs.";
+            return RedirectToAction("Details", "Catalog", new { id = courseId });
+        }
+
+        if (await db.Enrollments.AnyAsync(l => l.StudentId == userId && l.CourseId == courseId))
+        {
+            TempData["Error"] = "Te-ai înscris deja la acest curs.";
+            return RedirectToAction("Details", "Catalog", new { id = courseId });
+        }
 
         db.Enrollments.Add(new Enrollment { StudentId = userId, CourseId = courseId });
         await db.SaveChangesAsync();
