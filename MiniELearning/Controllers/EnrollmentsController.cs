@@ -31,8 +31,8 @@ public class EnrollmentsController(ApplicationDbContext db, UserManager<Applicat
             return RedirectToAction("Details", "Catalog", new { id = courseId });
         }
         
-        var loanCount = await db.Enrollments.CountAsync(l => l.CourseId == courseId);
-        if (loanCount >= course.Capacity)
+        var enrollmentCount = await db.Enrollments.CountAsync(l => l.CourseId == courseId);
+        if (enrollmentCount >= course.Capacity)
         {
             TempData["Error"] = "Nu mai sunt locuri disponibile.";
             return RedirectToAction("Details", "Catalog", new { id = courseId });

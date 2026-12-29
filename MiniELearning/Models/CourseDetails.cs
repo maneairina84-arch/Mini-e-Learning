@@ -10,4 +10,5 @@ public class CourseDetails
     public List<LessonContent> Contents { get; set; } = [];
     public bool CanSeeContent { get; set; }
     public bool IsOwner { get; set; }
+    public int EnrolledCount { get; set; }
 }
