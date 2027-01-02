@@ -1,0 +1,27 @@
+@model List<LessonContent>
+@{ ViewData["Title"] = "Conținutul lecției"; }
+<h1>Conținutul lecției: @ViewBag.LessonTitle</h1>
+@if (TempData["Error"] is string error) { <div class="alert alert-warning">@error</div> }
+
+@if (!Model.Any()) { <p class="text-muted">Lecția nu are încă conținut.</p> }
+@foreach (var content in Model)
+{
+    <div class="card mb-3">
+        <div class="card-body"><partial name="_LessonContent" model="content" /></div>
+        <div class="card-footer">
+            <form method="post" asp-action="Delete" asp-route-id="@content.Id"
+                  onsubmit="return confirm('Ștergi conținutul?')">
+                <button class="btn btn-sm btn-outline-danger">Șterge</button>
+            </form>
+        </div>
+    </div>
+}
+
+<h2 class="h5 mt-4">Adaugă conținut</h2>
+<form method="post" asp-action="AddText" asp-route-lessonId="@ViewBag.LessonId" class="mb-4">
+    <label class="form-label">Text</label>
+    <textarea name="text" class="form-control mb-2" rows="3" required maxlength="5000"></textarea>
+    <button class="btn btn-primary">Adaugă text</button>
+</form>
+
+<a asp-controller="Courses" asp-action="Details" asp-route-id="@ViewBag.CourseId">Înapoi la curs</a>

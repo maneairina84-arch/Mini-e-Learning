@@ -1,0 +1,22 @@
+@model LessonContent
+@switch (Model.Kind)
+{
+    case ContentKind.Text:
+        <p style="white-space: pre-wrap">@Model.Value</p>
+        break;
+    case ContentKind.Image:
+        <img src="@Model.Value" alt="Imagine din lecție" class="lesson-img mb-3" />
+        break;
+    case ContentKind.Video:
+        if (Model.Value.StartsWith("/uploads/"))
+        {
+            <video controls class="lesson-video mb-3"><source src="@Model.Value" /></video>
+        }
+        else
+        {
+            <div class="ratio ratio-16x9 lesson-video mb-3">
+                <iframe src="@Model.Value" allowfullscreen loading="lazy" title="Videoclip din lecție"></iframe>
+            </div>
+        }
+        break;
+}
