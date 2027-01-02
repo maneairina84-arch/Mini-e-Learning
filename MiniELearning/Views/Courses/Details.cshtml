@@ -19,4 +19,5 @@
     <form method="post" asp-action="Delete" asp-route-id="@Model.Id" onsubmit="return confirm('Ștergi cursul și datele asociate?')">
         <button class="btn btn-outline-danger">Șterge</button>
     </form>
+    <a asp-controller="Lessons" asp-action="Create" asp-route-courseId="@Model.Id">Adaugă lecție</a>
 </div>
