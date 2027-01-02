@@ -22,6 +22,10 @@ public class CoursesController(ApplicationDbContext db, UserManager<ApplicationU
         var course = await MyCourses.FirstOrDefaultAsync(c => c.Id == id);
         if (course is null) return NotFound();
         ViewBag.CategoryName = await db.Categories.Where(c => c.Id == course.CategoryId).Select(c => c.Name).SingleAsync();
+        ViewBag.Lessons = await db.Lessons
+            .Where(l => l.CourseId == id)
+            .OrderBy(l => l.OrderNumber)
+            .ToListAsync();
         return View(course);
     }
 
