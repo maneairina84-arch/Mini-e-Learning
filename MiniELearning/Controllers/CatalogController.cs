@@ -72,7 +72,8 @@ public class CatalogController(ApplicationDbContext db, UserManager<ApplicationU
             Lessons = lessons,
             Contents = contents,
             CanSeeContent = canSeeContent,
-            IsOwner = isOwner
+            IsOwner = isOwner,
+            EnrolledCount = await db.Enrollments.CountAsync(c => c.CourseId == course.Id)
         });
     }
 }
