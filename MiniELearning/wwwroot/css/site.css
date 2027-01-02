@@ -46,3 +46,5 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+.lesson-img { display: block; width: 100%; max-width: 640px; height: 360px; object-fit: cover; border-radius: .25rem; }
+.lesson-video { width: 100%; max-width: 640px; }

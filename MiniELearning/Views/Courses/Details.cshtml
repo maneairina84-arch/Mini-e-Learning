@@ -34,6 +34,7 @@ else
                     <form method="post" asp-controller="Lessons" asp-action="MoveDown" asp-route-id="@lesson.Id">
                         <button class="btn btn-sm btn-outline-secondary" disabled="@(i == lessons.Count - 1)">↓</button>
                     </form>
+                    <a asp-controller="LessonContents" asp-action="Index" asp-route-lessonId="@lesson.Id">Conținut</a>
                     <a asp-controller="Lessons" asp-action="Edit" asp-route-id="@lesson.Id">Editează</a>
                     <form method="post" asp-controller="Lessons" asp-action="Delete" asp-route-id="@lesson.Id"
                           onsubmit="return confirm('Ștergi lecția?')">
