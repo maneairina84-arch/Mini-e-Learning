@@ -17,6 +17,12 @@ public class LessonsController(ApplicationDbContext db, UserManager<ApplicationU
         var userId = users.GetUserId(User);
         return db.Courses.FirstOrDefaultAsync(c => c.Id == courseId && c.InstructorId == userId);
     }
+    private Task<Lesson?> OwnedLesson(int id)
+    {
+        var userId = users.GetUserId(User);
+        return db.Lessons.FirstOrDefaultAsync(l => l.Id == id
+                                                   && db.Courses.Any(c => c.Id == l.CourseId && c.InstructorId == userId));
+    }
 
     [HttpGet]
     public async Task<IActionResult> Create(int courseId)
@@ -42,5 +48,29 @@ public class LessonsController(ApplicationDbContext db, UserManager<ApplicationU
         db.Lessons.Add(new Lesson { CourseId = courseId, Title = input.Title.Trim(), OrderNumber = last + 1 });
         await db.SaveChangesAsync();
         return RedirectToAction("Details", "Courses", new { id = courseId });
+    }
+    [HttpGet]
+    public async Task<IActionResult> Edit(int id)
+    {
+        var lesson = await OwnedLesson(id);
+        if (lesson is null) return NotFound();
+        ViewBag.CourseId = lesson.CourseId;
+        return View(new LessonForm { Title = lesson.Title });
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> Edit(int id, LessonForm input)
+    {
+        var lesson = await OwnedLesson(id);
+        if (lesson is null) return NotFound();
+        if (!ModelState.IsValid)
+        {
+            ViewBag.CourseId = lesson.CourseId;
+            return View(input);
+        }
+
+        lesson.Title = input.Title.Trim();
+        await db.SaveChangesAsync();
+        return RedirectToAction("Details", "Courses", new { id = lesson.CourseId });
     }
 }
