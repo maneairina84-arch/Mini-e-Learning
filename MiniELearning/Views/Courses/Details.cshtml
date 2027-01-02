@@ -28,6 +28,10 @@ else
             <li class="list-group-item d-flex justify-content-between align-items-center">
                 <span>@lesson.Title</span>
                 <a asp-controller="Lessons" asp-action="Edit" asp-route-id="@lesson.Id">Editează</a>
+                <form method="post" asp-controller="Lessons" asp-action="Delete" asp-route-id="@lesson.Id"
+                      onsubmit="return confirm('Ștergi lecția?')">
+                    <button class="btn btn-sm btn-outline-danger">Șterge</button>
+                </form>
             </li>
         }
     </ol>

@@ -73,4 +73,18 @@ public class LessonsController(ApplicationDbContext db, UserManager<ApplicationU
         await db.SaveChangesAsync();
         return RedirectToAction("Details", "Courses", new { id = lesson.CourseId });
     }
+    [HttpPost]
+    public async Task<IActionResult> Delete(int id)
+    {
+        var lesson = await OwnedLesson(id);
+        if (lesson is null) return NotFound();
+
+        await using var transaction = await db.Database.BeginTransactionAsync();
+        await db.LessonProgress.Where(p => p.LessonId == id).ExecuteDeleteAsync();
+        await db.LessonContents.Where(c => c.LessonId == id).ExecuteDeleteAsync();
+        await db.Lessons.Where(l => l.Id == id).ExecuteDeleteAsync();
+        await transaction.CommitAsync();
+
+        return RedirectToAction("Details", "Courses", new { id = lesson.CourseId });
+    }
 }
