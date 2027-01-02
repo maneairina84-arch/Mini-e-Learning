@@ -27,20 +27,20 @@ else
             var lesson = lessons[i];
             <li class="list-group-item d-flex justify-content-between align-items-center">
                 <span>@lesson.Title</span>
-                <a asp-controller="Lessons" asp-action="Edit" asp-route-id="@lesson.Id">Editează</a>
-                <form method="post" asp-controller="Lessons" asp-action="Delete" asp-route-id="@lesson.Id"
-                      onsubmit="return confirm('Ștergi lecția?')">
-                    <button class="btn btn-sm btn-outline-danger">Șterge</button>
-                </form>
+                <span class="d-flex gap-2 align-items-center">
+                    <form method="post" asp-controller="Lessons" asp-action="MoveUp" asp-route-id="@lesson.Id">
+                        <button class="btn btn-sm btn-outline-secondary" disabled="@(i == 0)">↑</button>
+                    </form>
+                    <form method="post" asp-controller="Lessons" asp-action="MoveDown" asp-route-id="@lesson.Id">
+                        <button class="btn btn-sm btn-outline-secondary" disabled="@(i == lessons.Count - 1)">↓</button>
+                    </form>
+                    <a asp-controller="Lessons" asp-action="Edit" asp-route-id="@lesson.Id">Editează</a>
+                    <form method="post" asp-controller="Lessons" asp-action="Delete" asp-route-id="@lesson.Id"
+                          onsubmit="return confirm('Ștergi lecția?')">
+                        <button class="btn btn-sm btn-outline-danger">Șterge</button>
+                    </form>
+                </span>
             </li>
         }
     </ol>
 }
-<div class="d-flex align-items-center gap-3">
-    <a asp-action="Index">Înapoi la cursuri</a>
-    <a asp-action="Edit" asp-route-id="@Model.Id">Editează</a>
-    <form method="post" asp-action="Delete" asp-route-id="@Model.Id" onsubmit="return confirm('Ștergi cursul și datele asociate?')">
-        <button class="btn btn-outline-danger">Șterge</button>
-    </form>
-    <a asp-controller="Lessons" asp-action="Create" asp-route-courseId="@Model.Id">Adaugă lecție</a>
-</div>
