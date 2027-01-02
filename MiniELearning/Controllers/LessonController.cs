@@ -87,4 +87,33 @@ public class LessonsController(ApplicationDbContext db, UserManager<ApplicationU
 
         return RedirectToAction("Details", "Courses", new { id = lesson.CourseId });
     }
+    [HttpPost]
+    public Task<IActionResult> MoveUp(int id) => Move(id, -1);
+
+    [HttpPost]
+    public Task<IActionResult> MoveDown(int id) => Move(id, 1);
+
+    private async Task<IActionResult> Move(int id, int direction)
+    {
+        var lesson = await OwnedLesson(id);
+        if (lesson is null) return NotFound();
+
+        var neighbour = direction < 0
+            ? await db.Lessons
+                .Where(l => l.CourseId == lesson.CourseId && l.OrderNumber < lesson.OrderNumber)
+                .OrderByDescending(l => l.OrderNumber)
+                .FirstOrDefaultAsync()
+            : await db.Lessons
+                .Where(l => l.CourseId == lesson.CourseId && l.OrderNumber > lesson.OrderNumber)
+                .OrderBy(l => l.OrderNumber)
+                .FirstOrDefaultAsync();
+
+        if (neighbour is not null)
+        {
+            (lesson.OrderNumber, neighbour.OrderNumber) = (neighbour.OrderNumber, lesson.OrderNumber);
+            await db.SaveChangesAsync();
+        }
+
+        return RedirectToAction("Details", "Courses", new { id = lesson.CourseId });
+    }
 }
